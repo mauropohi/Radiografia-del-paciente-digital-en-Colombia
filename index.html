@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Mercado de Salud Mental para Psicólogos en Colombia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful -->
+    <!-- Application Structure Plan: The infographic follows a narrative journey for a psychologist. It starts with a high-level market overview (The Landscape), drills down into the specific target audiences (The Avatars), shows where to find them (Digital Channels), explains the process of converting them (The Funnel), and finally analyzes the competition (The Market Offers). This structure moves from broad strategy to actionable tactics, making the data easily digestible and useful. -->
+    <!-- Visualization & Content Choices: Landscape: Donut/Bar charts (Chart.js) to compare demographic data. Goal: Inform/Compare. Avatars: HTML/CSS Grid with styled cards and Unicode icons to organize qualitative data. Goal: Organize. Channels: Bar chart (Chart.js) for channel comparison and styled span elements for a keyword cloud. Goal: Compare/Organize. Funnel: Flowchart made with HTML/CSS divs and borders. Goal: Organize (show a process). No SVG/Mermaid. Market Offers: Bubble chart (Chart.js) to show relationships between service type, format, and price. Goal: Relationships/Compare. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flowchart-step {
+            border: 2px solid #577590;
+            background-color: #ffffff;
+            color: #003F5C;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+        .flowchart-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .flowchart-arrow {
+            font-size: 2rem;
+            color: #90BE6D;
+            font-weight: bold;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 768px) {
+            .flowchart-arrow {
+                transform: rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#F94144] mb-2">Radiografía del Paciente Digital en Colombia</h1>
+            <p class="text-lg text-gray-600">Una guía visual para psicólogos que buscan conectar y transformar vidas en el entorno online.</p>
+        </header>
+
+        <main class="space-y-16">
+
+            <section id="landscape" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#F3722C]">El Panorama General</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Antes de crear contenido, es crucial entender el terreno. Los datos demográficos revelan un perfil claro de quién está buscando activamente ayuda psicológica online en Colombia.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center">
+                         <p class="text-7xl md:text-8xl font-bold text-[#F94144]">7 de 10</p>
+                         <p class="text-xl font-semibold mt-2 text-gray-700">son mujeres quienes lideran la búsqueda de apoyo psicológico.</p>
+                         <p class="text-sm text-gray-500 mt-2">Fuente: Datos de deserción terapéutica y búsqueda de servicios.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="avatars">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#F8961E]">Conoce a Tus Futuros Pacientes</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Más allá de los números, existen dolores y necesidades reales. Hemos identificado cuatro perfiles clave que representan las luchas más comunes de quienes buscan terapia hoy.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-5xl mb-4">👩‍💻</div>
+                        <h3 class="text-xl font-bold text-[#F94144] mb-2">La Ejecutiva con Burnout</h3>
+                        <p class="text-gray-600 italic">"Mi cabeza no se apaga en la noche. Me despierto más cansada de lo que me acuesto."</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-5xl mb-4">😰</div>
+                        <h3 class="text-xl font-bold text-[#F3722C] mb-2">El Joven con Ansiedad Social</h3>
+                        <p class="text-gray-600 italic">"Pienso demasiado en lo que otros piensan de mí. Prefiero callar antes que equivocarme."</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-5xl mb-4">👨‍👩‍👧‍👦</div>
+                        <h3 class="text-xl font-bold text-[#F9C74F] mb-2">La Madre/Padre con Estrés</h3>
+                        <p class="text-gray-600 italic">"Quiero ser paciente, pero termino explotando. Luego me siento culpable."</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-xl transition-shadow duration-300">
+                        <div class="text-5xl mb-4">💔</div>
+                        <h3 class="text-xl font-bold text-[#90BE6D] mb-2">La Pareja Desconectada</h3>
+                        <p class="text-gray-600 italic">"Ya no hablamos como antes. Siento que vivo con un extraño en casa."</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="channels" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#43AA8B]">¿Dónde Buscan Ayuda?</h2>
+                 <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Tus pacientes potenciales están buscando activamente soluciones. Entender dónde y cómo lo hacen es clave para que tu mensaje llegue a ellos de manera efectiva.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="channelsChart"></canvas>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Palabras Clave y Hashtags Populares</h3>
+                        <div class="flex flex-wrap justify-center items-center gap-3 p-4 bg-gray-50 rounded-lg">
+                            <span class="bg-[#F94144] text-white text-lg font-semibold px-4 py-2 rounded-full">#ansiedad</span>
+                            <span class="bg-[#F3722C] text-white text-md font-semibold px-3 py-1 rounded-full">#terapiaonline</span>
+                            <span class="bg-[#F8961E] text-white text-xl font-bold px-5 py-2 rounded-full">#psicologia</span>
+                            <span class="bg-[#F9C74F] text-gray-800 text-sm font-semibold px-3 py-1 rounded-full">#saludmentalcolombia</span>
+                            <span class="bg-[#90BE6D] text-white text-md font-semibold px-3 py-1 rounded-full">#terapiadepareja</span>
+                            <span class="bg-[#43AA8B] text-white text-lg font-semibold px-4 py-2 rounded-full">#autocuidado</span>
+                             <span class="bg-[#577590] text-white text-sm font-semibold px-2 py-1 rounded-full">#burnout</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="funnel">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#577590]">De "Like" a Paciente: El Camino de la Confianza</h2>
+                <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">Atraer seguidores es solo el primer paso. El verdadero objetivo es construir un puente de confianza que guíe a las personas desde el interés inicial hasta la decisión de agendar una consulta.</p>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center justify-center">
+                    <div class="flowchart-step">1. Publica con Intención <br> (Habla a su dolor)</div>
+                    <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step">2. CTA Suave <br> (Invita a conversar)</div>
+                    <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step">3. Traslada a Privado <br> (MD o WhatsApp)</div>
+                    <div class="hidden md:block flowchart-arrow">➔</div>
+                    <div class="block md:hidden col-span-1 md:col-span-5 text-center flowchart-arrow">↓</div>
+                    <div class="col-span-1 md:col-span-2 flowchart-step">4. Entrega Valor Rápido <br> (Regala una herramienta útil)</div>
+                    <div class="hidden md:block flowchart-arrow">➔</div>
+                    <div class="block md:hidden col-span-1 md:col-span-5 text-center flowchart-arrow">↓</div>
+                     <div class="col-span-1 md:col-span-2 flowchart-step">5. Ofrece tu Consulta <br> (Invita a la transformación)</div>
+                </div>
+            </section>
+
+             <section id="market" class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#F94144]">El Mercado de Ofertas en Colombia</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Comprender qué servicios se ofrecen y a qué precios te permite posicionar tu propia oferta de manera estratégica, identificando oportunidades para diferenciarte y aportar un valor único.</p>
+                <div class="chart-container" style="max-width: 800px; height: 500px;">
+                    <canvas id="marketChart"></canvas>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center mt-16 text-gray-500">
+            <p>&copy; 2025 | Infografía creada con base en análisis de mercado para psicólogos en Colombia.</p>
+        </footer>
+    </div>
+
+    <script>
+        const energeticPalette = {
+            red: '#F94144',
+            orange: '#F3722C',
+            amber: '#F8961E',
+            yellow: '#F9C74F',
+            pistachio: '#90BE6D',
+            green: '#43AA8B',
+            blueGray: '#577590'
+        };
+
+        const tooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        function wrapLabel(label) {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine += ' ' + word;
+                }
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const ageCtx = document.getElementById('ageChart').getContext('2d');
+        const ageChart = new Chart(ageCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['25-45 años', '18-24 años', '46+ años', 'Otros'],
+                datasets: [{
+                    label: 'Distribución de Edad',
+                    data: [65, 20, 10, 5],
+                    backgroundColor: [
+                        energeticPalette.red,
+                        energeticPalette.amber,
+                        energeticPalette.green,
+                        energeticPalette.blueGray
+                    ],
+                    borderColor: '#F8F9FA',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Edad Predominante de Pacientes',
+                        font: { size: 18 }
+                    }
+                }
+            }
+        });
+
+        const channelsCtx = document.getElementById('channelsChart').getContext('2d');
+        const channelsChart = new Chart(channelsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Búsqueda en Google', 'Instagram', 'Recomendación', 'Grupos de Facebook', 'TikTok'],
+                datasets: [{
+                    label: 'Relevancia del Canal',
+                    data: [85, 78, 65, 50, 45],
+                    backgroundColor: [
+                        energeticPalette.green,
+                        energeticPalette.pistachio,
+                        energeticPalette.yellow,
+                        energeticPalette.amber,
+                        energeticPalette.orange,
+                    ],
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Canales Digitales de Búsqueda de Ayuda',
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const marketCtx = document.getElementById('marketChart').getContext('2d');
+        const marketChart = new Chart(marketCtx, {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: 'Consulta 1:1 (Online)',
+                    data: [{ x: 60, y: 120, r: 25 }],
+                    backgroundColor: energeticPalette.red
+                }, {
+                    label: 'Terapia de Pareja',
+                    data: [{ x: 70, y: 180, r: 20 }],
+                     backgroundColor: energeticPalette.orange
+                }, {
+                    label: 'Taller Grupal (Burnout)',
+                    data: [{ x: 85, y: 90, r: 18 }],
+                    backgroundColor: energeticPalette.amber
+                }, {
+                    label: 'Reto 21 Días (Online)',
+                    data: [{ x: 95, y: 70, r: 15 }],
+                    backgroundColor: energeticPalette.yellow
+                }, {
+                    label: 'Consulta 1:1 (Presencial)',
+                    data: [{ x: 40, y: 150, r: 22 }],
+                    backgroundColor: energeticPalette.pistachio
+                }, {
+                    label: 'Terapia Familiar',
+                    data: [{ x: 50, y: 200, r: 17 }],
+                    backgroundColor: energeticPalette.green
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                     title: {
+                        display: true,
+                        text: 'Tipos de Ofertas vs. Precio (COP Miles)',
+                        font: { size: 18 }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += `~$${context.parsed.y}k COP`;
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Precio Promedio por Sesión/Producto (Miles COP)'
+                        },
+                        min: 50,
+                        max: 250
+                    },
+                    x: {
+                         title: {
+                            display: true,
+                            text: 'Nivel de Digitalización / Formato Online'
+                        },
+                        min: 30,
+                        max: 100,
+                        ticks: {
+                            callback: function(value, index, values) {
+                                if (value === 40) return 'Presencial';
+                                if (value === 100) return '100% Online';
+                                return '';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
